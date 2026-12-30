@@ -1,25 +1,46 @@
 {
   "expo": {
-    "name": "talk-and-play",
+    "name": "Talk & Play",
     "slug": "talk-and-play",
+    "scheme": "talkandplay",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
+      "package": "com.talkandplay.app",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FFD54F",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Talk & Play uses the microphone so a parent can record their own voice for a word."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Talk & Play lets a parent choose a photo for a word.",
+          "cameraPermission": "Talk & Play lets a parent take a photo for a word."
+        }
+      ],
+      "expo-sharing"
+    ]
   }
 }
